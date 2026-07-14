@@ -1,0 +1,622 @@
+// ===== БАЗА ДАННЫХ БИБЛИОТЕК =====
+const libraries = [
+    {
+        id: 1,
+        name: "Project Gutenberg",
+        description: "Старейшая цифровая библиотека. Более 70,000 бесплатных электронных книг с истёкшим авторским правом. Классика мировой литературы.",
+        url: "https://www.gutenberg.org/",
+        tags: ["english", "классика", "public domain"],
+        categories: ["fiction", "history", "philosophy"],
+        language: "english",
+        rating: 5,
+        books: "70,000+"
+    },
+    {
+        id: 2,
+        name: "Lib.ru (Библиотека Мошкова)",
+        description: "Одна из старейших электронных библиотек Рунета. Огромная коллекция русскоязычной литературы — от классики до современных авторов.",
+        url: "http://lib.ru/",
+        tags: ["russian", "классика", "современная"],
+        categories: ["fiction", "science", "philosophy"],
+        language: "russian",
+        rating: 5,
+        books: "150,000+"
+    },
+    {
+        id: 3,
+        name: "Open Library",
+        description: "Проект Internet Archive. Цель — создать веб-страницу для каждой когда-либо опубликованной книги. Миллионы книг для онлайн-чтения.",
+        url: "https://openlibrary.org/",
+        tags: ["english", "все жанры", "онлайн чтение"],
+        categories: ["fiction", "science", "history", "tech"],
+        language: "english",
+        rating: 5,
+        books: "4,000,000+"
+    },
+    {
+        id: 4,
+        name: "Национальная электронная библиотека (НЭБ)",
+        description: "Федеральный проект России. Оцифрованные коллекции крупнейших библиотек страны, включая РГБ и РНБ.",
+        url: "https://rusneb.ru/",
+        tags: ["russian", "научная", "государственная"],
+        categories: ["science", "history", "academic"],
+        language: "russian",
+        rating: 4,
+        books: "5,000,000+"
+    },
+    {
+        id: 5,
+        name: "Wikisource (Викитека)",
+        description: "Свободная библиотека оригинальных текстов на множестве языков. Часть семейства Wikimedia Foundation.",
+        url: "https://ru.wikisource.org/",
+        tags: ["russian", "english", "многоязычная", "public domain"],
+        categories: ["fiction", "history", "philosophy"],
+        language: "russian",
+        rating: 4,
+        books: "500,000+"
+    },
+    {
+        id: 6,
+        name: "Standard Ebooks",
+        description: "Тщательно оформленные электронные книги из общественного достояния. Высочайшее качество вёрстки и типографики.",
+        url: "https://standardebooks.org/",
+        tags: ["english", "классика", "high quality"],
+        categories: ["fiction", "philosophy"],
+        language: "english",
+        rating: 5,
+        books: "900+"
+    },
+    {
+        id: 7,
+        name: "Internet Archive Books",
+        description: "Крупнейший цифровой архив интернета. Миллионы оцифрованных книг, журналов и документов для свободного доступа.",
+        url: "https://archive.org/details/texts",
+        tags: ["english", "архив", "все жанры"],
+        categories: ["fiction", "science", "history", "tech"],
+        language: "english",
+        rating: 5,
+        books: "28,000,000+"
+    },
+    {
+        id: 8,
+        name: "LibriVox",
+        description: "Бесплатные аудиокниги из общественного достояния. Записаны волонтёрами со всего мира. Доступны на множестве языков.",
+        url: "https://librivox.org/",
+        tags: ["english", "russian", "аудиокниги"],
+        categories: ["fiction", "history", "audio"],
+        language: "english",
+        rating: 4,
+        books: "18,000+"
+    },
+    {
+        id: 9,
+        name: "ManyBooks",
+        description: "Более 50,000 бесплатных электронных книг. Удобная навигация по жанрам, авторам и рейтингам. Множество форматов.",
+        url: "https://manybooks.net/",
+        tags: ["english", "все жанры", "epub", "kindle"],
+        categories: ["fiction", "science", "children"],
+        language: "english",
+        rating: 4,
+        books: "50,000+"
+    },
+    {
+        id: 10,
+        name: "Электронная библиотека РГБ",
+        description: "Цифровые коллекции Российской государственной библиотеки — крупнейшей библиотеки России и одной из крупнейших в мире.",
+        url: "https://www.rsl.ru/ru/about/e-library/",
+        tags: ["russian", "научная", "государственная"],
+        categories: ["science", "history", "academic"],
+        language: "russian",
+        rating: 4,
+        books: "1,500,000+"
+    },
+    {
+        id: 11,
+        name: "Feedbooks (Public Domain)",
+        description: "Раздел бесплатных книг из общественного достояния. Качественная вёрстка в форматах EPUB и Kindle.",
+        url: "https://www.feedbooks.com/publicdomain",
+        tags: ["english", "epub", "public domain"],
+        categories: ["fiction", "philosophy", "history"],
+        language: "english",
+        rating: 4,
+        books: "10,000+"
+    },
+    {
+        id: 12,
+        name: "Aldebaran (Альдебаран)",
+        description: "Электронная библиотека с большим выбором русскоязычной литературы. Удобный поиск по жанрам и авторам.",
+        url: "https://aldebaran.ru/",
+        tags: ["russian", "все жанры", "онлайн чтение"],
+        categories: ["fiction", "science", "children"],
+        language: "russian",
+        rating: 3,
+        books: "50,000+"
+    },
+    {
+        id: 13,
+        name: "КиберЛенинка",
+        description: "Научная электронная библиотека. Открытый доступ к научным статьям, диссертациям и авторефератам на русском языке.",
+        url: "https://cyberleninka.ru/",
+        tags: ["russian", "научная", "статьи", "диссертации"],
+        categories: ["science", "academic"],
+        language: "russian",
+        rating: 5,
+        books: "3,000,000+"
+    },
+    {
+        id: 14,
+        name: "Bookrix",
+        description: "Платформа для самостоятельной публикации и бесплатного чтения. Тысячи книг от независимых авторов.",
+        url: "https://www.bookrix.com/",
+        tags: ["english", "indie авторы", "бесплатные"],
+        categories: ["fiction"],
+        language: "english",
+        rating: 3,
+        books: "100,000+"
+    },
+    {
+        id: 15,
+        name: "eLIBRARY.RU",
+        description: "Крупнейшая российская электронная библиотека научных публикаций. Миллионы статей из российских и зарубежных журналов.",
+        url: "https://elibrary.ru/",
+        tags: ["russian", "научная", "статьи"],
+        categories: ["science", "academic"],
+        language: "russian",
+        rating: 4,
+        books: "38,000,000+"
+    },
+    {
+        id: 16,
+        name: "Детская онлайн-библиотека",
+        description: "Бесплатная библиотека детской литературы. Сказки, рассказы, стихи для детей всех возрастов.",
+        url: "https://gostei.ru/",
+        tags: ["russian", "детские", "сказки"],
+        categories: ["children"],
+        language: "russian",
+        rating: 4,
+        books: "10,000+"
+    },
+    {
+        id: 17,
+        name: "International Children's Digital Library",
+        description: "Международная детская цифровая библиотека. Книги для детей на 60+ языках мира.",
+        url: "http://en.childrenslibrary.org/",
+        tags: ["english", "детские", "многоязычная"],
+        categories: ["children"],
+        language: "english",
+        rating: 4,
+        books: "5,000+"
+    },
+    {
+        id: 18,
+        name: "DOAJ (Directory of Open Access Journals)",
+        description: "Каталог научных журналов открытого доступа. Доступ к миллионам рецензированных статей.",
+        url: "https://doaj.org/",
+        tags: ["english", "научная", "журналы"],
+        categories: ["science", "academic"],
+        language: "english",
+        rating: 5,
+        books: "9,000,000+"
+    },
+    {
+        id: 19,
+        name: "Loyal Books",
+        description: "Бесплатные аудиокниги и электронные книги из общественного достояния. Удобная навигация по жанрам.",
+        url: "http://www.loyalbooks.com/",
+        tags: ["english", "аудиокниги", "public domain"],
+        categories: ["fiction", "history", "audio"],
+        language: "english",
+        rating: 4,
+        books: "7,000+"
+    },
+    {
+        id: 20,
+        name: "Royallib",
+        description: "Большая коллекция книг на русском языке. Современная литература, фантастика, детективы и многое другое.",
+        url: "https://royallib.com/",
+        tags: ["russian", "современная", "все жанры"],
+        categories: ["fiction"],
+        language: "russian",
+        rating: 3,
+        books: "100,000+"
+    },
+    {
+        id: 21,
+        name: "Научная библиотека MIT",
+        description: "Открытые учебные материалы Массачусетского технологического института. Лучшие курсы и учебники мира бесплатно.",
+        url: "https://ocw.mit.edu/",
+        tags: ["english", "научная", "учебники", "IT"],
+        categories: ["science", "tech", "academic"],
+        language: "english",
+        rating: 5,
+        books: "2,500+"
+    },
+    {
+        id: 22,
+        name: "Bookmate (бесплатный раздел)",
+        description: "Платформа для чтения книг с бесплатным разделом. Тысячи книг на русском языке доступны бесплатно.",
+        url: "https://bookmate.com/",
+        tags: ["russian", "мобильное приложение", "онлайн"],
+        categories: ["fiction"],
+        language: "russian",
+        rating: 3,
+        books: "5,000+"
+    },
+    {
+        id: 23,
+        name: "Free-eBooks.net",
+        description: "Коллекция бесплатных электронных книг различных жанров. Простая навигация и скачивание в разных форматах.",
+        url: "https://www.free-ebooks.net/",
+        tags: ["english", "все жанры", "epub", "pdf"],
+        categories: ["fiction", "science"],
+        language: "english",
+        rating: 3,
+        books: "30,000+"
+    },
+    {
+        id: 24,
+        name: "Smashwords (бесплатные книги)",
+        description: "Крупнейшая платформа независимых авторов. Большой раздел полностью бесплатных книг.",
+        url: "https://www.smashwords.com/books/category/1/newest/0/free/any",
+        tags: ["english", "indie авторы", "бесплатные"],
+        categories: ["fiction"],
+        language: "english",
+        rating: 3,
+        books: "80,000+"
+    }
+];
+
+// ===== ИНИЦИАЛИЗАЦИЯ =====
+document.addEventListener('DOMContentLoaded', () => {
+    renderLibraries(libraries);
+    initFilters();
+    initSearch();
+    initMobileMenu();
+    initScrollTop();
+    initFavorites();
+    initQuickSearch();
+    initCategoryCards();
+    initAPISearch();
+});
+
+// ===== РЕНДЕР КАРТОЧЕК БИБЛИОТЕК =====
+function renderLibraries(data) {
+    const grid = document.getElementById('libraryGrid');
+    const favorites = getFavorites();
+    
+    grid.innerHTML = data.map(lib => `
+        <div class="library-card" data-categories="${lib.categories.join(',')}" data-language="${lib.language}">
+            <div class="card-header">
+                <h3>${lib.name}</h3>
+                <button class="card-favorite ${favorites.includes(lib.id) ? 'active' : ''}" 
+                        data-id="${lib.id}" 
+                        onclick="toggleFavorite(${lib.id})"
+                        title="Добавить в избранное">
+                    <i class="fas fa-star"></i>
+                </button>
+            </div>
+            <p class="card-description">${lib.description}</p>
+            <div class="card-tags">
+                ${lib.tags.map(tag => {
+                    let tagClass = '';
+                    if (tag === 'russian') tagClass = 'lang-ru';
+                    if (tag === 'english') tagClass = 'lang-en';
+                    return `<span class="tag ${tagClass}">${tag}</span>`;
+                }).join('')}
+            </div>
+            <div class="card-meta">
+                <div>
+                    <span class="card-rating">
+                        ${'★'.repeat(lib.rating)}${'☆'.repeat(5 - lib.rating)}
+                    </span>
+                    <br>
+                    <small style="color: #999;">📚 ${lib.books} книг</small>
+                </div>
+                <a href="${lib.url}" target="_blank" rel="noopener noreferrer" class="card-link">
+                    Перейти <i class="fas fa-external-link-alt"></i>
+                </a>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ===== ФИЛЬТРЫ =====
+function initFilters() {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            const filter = btn.dataset.filter;
+            let filtered;
+            
+            switch(filter) {
+                case 'russian':
+                    filtered = libraries.filter(lib => lib.language === 'russian');
+                    break;
+                case 'english':
+                    filtered = libraries.filter(lib => lib.language === 'english');
+                    break;
+                case 'academic':
+                    filtered = libraries.filter(lib => lib.categories.includes('academic'));
+                    break;
+                case 'audio':
+                    filtered = libraries.filter(lib => lib.categories.includes('audio'));
+                    break;
+                case 'children':
+                    filtered = libraries.filter(lib => lib.categories.includes('children'));
+                    break;
+                default:
+                    filtered = libraries;
+            }
+            
+            renderLibraries(filtered);
+        });
+    });
+}
+
+// ===== БЫСТРЫЙ ПОИСК =====
+function initQuickSearch() {
+    const input = document.getElementById('quickSearch');
+    const btn = document.getElementById('quickSearchBtn');
+    
+    function performQuickSearch() {
+        const query = input.value.toLowerCase().trim();
+        if (!query) {
+            renderLibraries(libraries);
+            return;
+        }
+        
+        const filtered = libraries.filter(lib => 
+            lib.name.toLowerCase().includes(query) ||
+            lib.description.toLowerCase().includes(query) ||
+            lib.tags.some(tag => tag.toLowerCase().includes(query))
+        );
+        
+        // Скроллим к результатам
+        document.getElementById('libraries').scrollIntoView({ behavior: 'smooth' });
+        
+        // Сбрасываем фильтры
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        document.querySelector('[data-filter="all"]').classList.add('active');
+        
+        renderLibraries(filtered);
+        
+        if (filtered.length === 0) {
+            document.getElementById('libraryGrid').innerHTML = `
+                <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; color: #999;">
+                    <i class="fas fa-search" style="font-size: 3rem; margin-bottom: 15px; display: block;"></i>
+                    <h3>Ничего не найдено</h3>
+                    <p>Попробуйте изменить запрос или воспользуйтесь поиском через Open Library API ниже</p>
+                </div>
+            `;
+        }
+    }
+    
+    btn.addEventListener('click', performQuickSearch);
+    input.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') performQuickSearch();
+    });
+}
+
+// ===== ИЗБРАННОЕ =====
+function getFavorites() {
+    return JSON.parse(localStorage.getItem('favoriteLibraries') || '[]');
+}
+
+function toggleFavorite(id) {
+    let favorites = getFavorites();
+    
+    if (favorites.includes(id)) {
+        favorites = favorites.filter(f => f !== id);
+    } else {
+        favorites.push(id);
+    }
+    
+    localStorage.setItem('favoriteLibraries', JSON.stringify(favorites));
+    
+    // Обновляем кнопку
+    const btn = document.querySelector(`.card-favorite[data-id="${id}"]`);
+    if (btn) {
+        btn.classList.toggle('active');
+    }
+    
+    renderFavorites();
+}
+
+function initFavorites() {
+    renderFavorites();
+}
+
+function renderFavorites() {
+    const container = document.getElementById('favoritesContainer');
+    const favorites = getFavorites();
+    
+    if (favorites.length === 0) {
+        container.innerHTML = '<p class="empty-favorites">Вы ещё не добавили библиотеки в избранное. Нажмите ⭐ на карточке библиотеки!</p>';
+        return;
+    }
+    
+    const favLibraries = libraries.filter(lib => favorites.includes(lib.id));
+    
+    container.innerHTML = favLibraries.map(lib => `
+        <div class="library-card">
+            <div class="card-header">
+                <h3>${lib.name}</h3>
+                <button class="card-favorite active" onclick="toggleFavorite(${lib.id})" data-id="${lib.id}">
+                    <i class="fas fa-star"></i>
+                </button>
+            </div>
+            <p class="card-description">${lib.description.substring(0, 100)}...</p>
+            <div class="card-meta">
+                <span class="card-rating">${'★'.repeat(lib.rating)}${'☆'.repeat(5 - lib.rating)}</span>
+                <a href="${lib.url}" target="_blank" class="card-link">
+                    Перейти <i class="fas fa-external-link-alt"></i>
+                </a>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ===== КАТЕГОРИИ =====
+function initCategoryCards() {
+    document.querySelectorAll('.category-card').forEach(card => {
+        card.addEventListener('click', () => {
+            const category = card.dataset.category;
+            const filtered = libraries.filter(lib => lib.categories.includes(category));
+            
+            // Скроллим к библиотекам
+            document.getElementById('libraries').scrollIntoView({ behavior: 'smooth' });
+            
+            // Сбрасываем фильтры
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector('[data-filter="all"]').classList.add('active');
+            
+            renderLibraries(filtered);
+        });
+    });
+}
+
+// ===== ПОИСК КНИГ ЧЕРЕЗ OPEN LIBRARY API =====
+function initAPISearch() {
+    const searchBtn = document.getElementById('searchBooks');
+    const titleInput = document.getElementById('bookTitle');
+    
+    searchBtn.addEventListener('click', searchBooksAPI);
+    titleInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') searchBooksAPI();
+    });
+}
+
+async function searchBooksAPI() {
+    const title = document.getElementById('bookTitle').value.trim();
+    const author = document.getElementById('bookAuthor').value.trim();
+    const language = document.getElementById('bookLanguage').value;
+    
+    if (!title && !author) {
+        alert('Пожалуйста, введите название книги или автора');
+        return;
+    }
+    
+    const resultsContainer = document.getElementById('searchResults');
+    const spinner = document.getElementById('loadingSpinner');
+    
+    resultsContainer.innerHTML = '';
+    spinner.classList.remove('hidden');
+    
+    try {
+        let query = '';
+        if (title) query += `title=${encodeURIComponent(title)}`;
+        if (author) query += `${query ? '&' : ''}author=${encodeURIComponent(author)}`;
+        if (language) query += `${query ? '&' : ''}language=${language}`;
+        
+        const response = await fetch(`https://openlibrary.org/search.json?${query}&limit=20`);
+        const data = await response.json();
+        
+        spinner.classList.add('hidden');
+        
+        if (data.docs && data.docs.length > 0) {
+            resultsContainer.innerHTML = data.docs.map(book => {
+                const coverUrl = book.cover_i 
+                    ? `https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg`
+                    : 'data:image/svg+xml,' + encodeURIComponent(`
+                        <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+                            <rect fill="#e0e0e0" width="200" height="200"/>
+                            <text fill="#999" font-family="Arial" font-size="14" text-anchor="middle" x="100" y="95">Нет обложки</text>
+                            <text fill="#999" font-family="Arial" font-size="30" text-anchor="middle" x="100" y="130">📚</text>
+                        </svg>
+                    `);
+                
+                const authors = book.author_name ? book.author_name.slice(0, 2).join(', ') : 'Автор неизвестен';
+                const year = book.first_publish_year || 'Год неизвестен';
+                const bookKey = book.key;
+                
+                return `
+                    <div class="book-card">
+                        <img class="book-cover" 
+                             src="${coverUrl}" 
+                             alt="${book.title}"
+                             onerror="this.src='data:image/svg+xml,${encodeURIComponent('<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;200&quot; height=&quot;200&quot;><rect fill=&quot;%23e0e0e0&quot; width=&quot;200&quot; height=&quot;200&quot;/><text fill=&quot;%23999&quot; font-family=&quot;Arial&quot; font-size=&quot;14&quot; text-anchor=&quot;middle&quot; x=&quot;100&quot; y=&quot;100&quot;>📚</text></svg>')}'">
+                        <div class="book-info">
+                            <h4>${book.title}</h4>
+                            <p class="book-author"><i class="fas fa-user"></i> ${authors}</p>
+                            <p class="book-year"><i class="fas fa-calendar"></i> ${year}</p>
+                            <a href="https://openlibrary.org${bookKey}" target="_blank" class="book-link">
+                                Открыть в Open Library <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        } else {
+            resultsContainer.innerHTML = `
+                <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; color: #999;">
+                    <i class="fas fa-book" style="font-size: 3rem; margin-bottom: 15px; display: block;"></i>
+                    <h3>Книги не найдены</h3>
+                    <p>Попробуйте изменить параметры поиска</p>
+                </div>
+            `;
+        }
+    } catch (error) {
+        spinner.classList.add('hidden');
+        resultsContainer.innerHTML = `
+            <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--accent);">
+                <i class="fas fa-exclamation-triangle" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
+                <h3>Ошибка при поиске</h3>
+                <p>Проверьте подключение к интернету и попробуйте снова</p>
+            </div>
+        `;
+        console.error('Search error:', error);
+    }
+}
+
+// ===== МОБИЛЬНОЕ МЕНЮ =====
+function initMobileMenu() {
+    const toggle = document.getElementById('mobileToggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    toggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+    
+    // Закрываем меню при клике на ссылку
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+        });
+    });
+}
+
+// ===== ПОИСК (ФИЛЬТРАЦИЯ) =====
+function initSearch() {
+    // Дополнительная логика поиска если нужна
+}
+
+// ===== КНОПКА "НАВЕРХ" =====
+function initScrollTop() {
+    const btn = document.getElementById('scrollTop');
+    
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 500) {
+            btn.classList.add('visible');
+        } else {
+            btn.classList.remove('visible');
+        }
+        
+        // Изменение навбара при скролле
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 100) {
+            navbar.style.padding = '8px 0';
+            navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.3)';
+        } else {
+            navbar.style.padding = '15px 0';
+            navbar.style.boxShadow = 'none';
+        }
+    });
+    
+    btn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+}

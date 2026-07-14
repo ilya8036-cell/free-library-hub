@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Бесплатные Библиотеки — Портал к знаниям</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>FreeBooks Hub</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#search">Поиск</a></li>
+                <li><a href="#libraries">Библиотеки</a></li>
+                <li><a href="#categories">Категории</a></li>
+                <li><a href="#api-search">Поиск книг</a></li>
+                <li><a href="#about">О проекте</a></li>
+            </ul>
+            <button class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Герой-секция -->
+    <header class="hero" id="search">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h1>Бесплатный доступ к миллионам книг</h1>
+            <p class="hero-subtitle">Единый портал ко всем легальным бесплатным библиотекам мира</p>
+            <div class="search-box">
+                <input type="text" id="quickSearch" placeholder="Найти книгу, автора или тему...">
+                <button id="quickSearchBtn"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">25+</span>
+                    <span class="stat-label">Библиотек</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">5M+</span>
+                    <span class="stat-label">Книг</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Бесплатно</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Каталог библиотек -->
+    <section class="libraries" id="libraries">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-landmark"></i>
+                Каталог бесплатных библиотек
+            </h2>
+            <p class="section-desc">Все ресурсы легальны и предоставляют свободный доступ к книгам</p>
+
+            <!-- Фильтры -->
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="russian">На русском</button>
+                <button class="filter-btn" data-filter="english">На английском</button>
+                <button class="filter-btn" data-filter="academic">Научные</button>
+                <button class="filter-btn" data-filter="audio">Аудиокниги</button>
+                <button class="filter-btn" data-filter="children">Детские</button>
+            </div>
+
+            <!-- Карточки библиотек -->
+            <div class="library-grid" id="libraryGrid">
+                <!-- Заполняется через JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Категории книг -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-th-large"></i>
+                Категории книг
+            </h2>
+            <div class="category-grid">
+                <div class="category-card" data-category="fiction">
+                    <i class="fas fa-feather-alt"></i>
+                    <h3>Художественная литература</h3>
+                    <p>Романы, повести, рассказы</p>
+                </div>
+                <div class="category-card" data-category="science">
+                    <i class="fas fa-flask"></i>
+                    <h3>Наука</h3>
+                    <p>Физика, химия, биология</p>
+                </div>
+                <div class="category-card" data-category="history">
+                    <i class="fas fa-scroll"></i>
+                    <h3>История</h3>
+                    <p>Мировая и отечественная</p>
+                </div>
+                <div class="category-card" data-category="philosophy">
+                    <i class="fas fa-brain"></i>
+                    <h3>Философия</h3>
+                    <p>Классическая и современная</p>
+                </div>
+                <div class="category-card" data-category="tech">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>IT и технологии</h3>
+                    <p>Программирование, сети</p>
+                </div>
+                <div class="category-card" data-category="languages">
+                    <i class="fas fa-language"></i>
+                    <h3>Иностранные языки</h3>
+                    <p>Учебники, словари</p>
+                </div>
+                <div class="category-card" data-category="children">
+                    <i class="fas fa-child"></i>
+                    <h3>Детская литература</h3>
+                    <p>Сказки, развивающие книги</p>
+                </div>
+                <div class="category-card" data-category="economics">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Экономика и бизнес</h3>
+                    <p>Финансы, менеджмент</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Поиск через Open Library API -->
+    <section class="api-search" id="api-search">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-search"></i>
+                Поиск книг (Open Library)
+            </h2>
+            <p class="section-desc">Поиск среди миллионов книг через Open Library API</p>
+            
+            <div class="search-form">
+                <div class="search-inputs">
+                    <input type="text" id="bookTitle" placeholder="Название книги">
+                    <input type="text" id="bookAuthor" placeholder="Автор (необязательно)">
+                    <select id="bookLanguage">
+                        <option value="">Любой язык</option>
+                        <option value="rus">Русский</option>
+                        <option value="eng">English</option>
+                        <option value="fre">Français</option>
+                        <option value="ger">Deutsch</option>
+                        <option value="spa">Español</option>
+                    </select>
+                    <button id="searchBooks" class="btn-primary">
+                        <i class="fas fa-search"></i> Найти
+                    </button>
+                </div>
+            </div>
+
+            <div id="searchResults" class="search-results">
+                <!-- Результаты поиска -->
+            </div>
+            <div id="loadingSpinner" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Ищем книги...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Как пользоваться -->
+    <section class="how-to">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-question-circle"></i>
+                Как это работает
+            </h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Выберите библиотеку</h3>
+                    <p>Просмотрите каталог проверенных бесплатных библиотек или воспользуйтесь поиском</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Найдите книгу</h3>
+                    <p>Используйте встроенный поиск или перейдите на сайт библиотеки напрямую</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Читайте бесплатно</h3>
+                    <p>Скачайте или читайте онлайн — все ресурсы полностью бесплатны и легальны</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Избранное -->
+    <section class="favorites-section" id="favorites">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-star"></i>
+                Ваше избранное
+            </h2>
+            <div id="favoritesContainer" class="favorites-grid">
+                <p class="empty-favorites">Вы ещё не добавили библиотеки в избранное. Нажмите ⭐ на карточке библиотеки!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- О проекте -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-info-circle"></i>
+                О проекте
+            </h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        <strong>FreeBooks Hub</strong> — это агрегатор ссылок на легальные бесплатные 
+                        онлайн-библиотеки. Мы не храним книги на своих серверах, а предоставляем 
+                        удобный каталог проверенных ресурсов.
+                    </p>
+                    <p>
+                        Все представленные библиотеки работают легально: это государственные проекты, 
+                        произведения с истёкшим авторским правом (public domain), или книги, 
+                        распространяемые авторами бесплатно.
+                    </p>
+                    <div class="about-features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Только легальные ресурсы</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Регулярно обновляемый каталог</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Без рекламы и регистрации</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Открытый исходный код</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4><i class="fas fa-book-open"></i> FreeBooks Hub</h4>
+                    <p>Бесплатный доступ к знаниям для каждого</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="#libraries">Библиотеки</a></li>
+                        <li><a href="#categories">Категории</a></li>
+                        <li><a href="#api-search">Поиск книг</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><a href="mailto:contact@freebookshub.example"><i class="fas fa-envelope"></i> Email</a></li>
+                        <li><a href="#"><i class="fab fa-github"></i> GitHub</a></li>
+                        <li><a href="#"><i class="fab fa-telegram"></i> Telegram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FreeBooks Hub. Проект с открытым исходным кодом.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Кнопка наверх -->
+    <button id="scrollTop" class="scroll-top" title="Наверх">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
